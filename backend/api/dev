@@ -1,0 +1,45 @@
+
+> confeccion-api@0.0.1 start
+> nest start
+
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +12ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClientsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mServiceOrdersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDocumentsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +4ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/health, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/v1/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/refresh, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mClientsController {/api/v1/clients}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/clients, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/clients, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/clients/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/clients/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/clients/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mServiceOrdersController {/api/v1/service-orders}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:id/payment, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mServiceOrderDocumentsController {/api/v1/service-orders/:orderId/documents}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:orderId/documents, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/service-orders/:orderId/documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDocumentsController {/api/v1/documents}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/documents/:id/download, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/documents/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[DatabaseService] [39m[32mConexión con PostgreSQL establecida.[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:14 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +5ms[39m
+[32m[Nest] 85202  - [39m25/11/2026, 20:01:17 [32m    LOG[39m [38;5;3m[DatabaseService] [39m[32mConexión con PostgreSQL cerrada.[39m

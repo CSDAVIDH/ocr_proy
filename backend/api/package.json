@@ -1,0 +1,51 @@
+{
+  "name": "confeccion-api",
+  "version": "0.0.1",
+  "private": true,
+  "description": "API REST para el sistema de gestión de órdenes de confección",
+  "scripts": {
+    "build": "nest build",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "test:smoke": "npm test",
+    "test:auth": "npm run build && node --test test/auth.integration.test.cjs",
+    "test:db": "node --env-file=.env test/database-constraints.integration.cjs",
+    "test:db:isolated": "node --env-file=.env.test.local test/database-constraints.integration.cjs",
+    "lint": "eslint \"{src,test}/**/*.ts\" --fix",
+    "prisma:format": "prisma format",
+    "prisma:validate": "prisma validate",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:migrate:deploy:test": "node --env-file=.env.test.local -e \"const cp=require('child_process');const e={...process.env,DATABASE_URL:process.env.DATABASE_URL_TEST,DIRECT_URL:process.env.DIRECT_URL_TEST};if(!e.DATABASE_URL||!e.DIRECT_URL){console.error('DATABASE_URL_TEST and DIRECT_URL_TEST are required');process.exit(1);}const r=cp.spawnSync(process.execPath,[require.resolve('prisma/build/index.js'),'migrate','deploy'],{stdio:'inherit',env:e});process.exit(r.status??1)\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.1",
+    "@prisma/client": "6.19.3",
+    "argon2": "^0.44.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.1",
+    "@types/node": "^22.13.4",
+    "prettier": "^3.4.2",
+    "prisma": "6.19.3",
+    "source-map-support": "^0.5.21",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.7.3"
+  }
+}

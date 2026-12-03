@@ -1,0 +1,122 @@
+@baseUrl = http://localhost:3000/api
+@accessToken = reemplaza-por-access-token
+@clientId = reemplaza-por-uuid-del-cliente
+@orderId = reemplaza-por-uuid-de-la-orden
+@documentId = reemplaza-por-uuid-del-documento
+
+### Estado de la API y PostgreSQL
+GET {{baseUrl}}/v1/health
+
+### Registrar cliente
+POST {{baseUrl}}/v1/clients
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "María Silva",
+  "phone": "+55 11 99999-0000",
+  "email": "maria@example.com",
+  "document": "123.456.789-00",
+  "address": "Rua das Flores 10",
+  "notes": "Prefiere contacto por la tarde"
+}
+
+### Listar clientes activos (q busca nombre, teléfono o documento)
+GET {{baseUrl}}/v1/clients?page=1&pageSize=20&q=Maria&status=active
+Authorization: Bearer {{accessToken}}
+
+### Listar clientes eliminados lógicamente
+GET {{baseUrl}}/v1/clients?status=inactive
+Authorization: Bearer {{accessToken}}
+
+### Consultar cliente
+GET {{baseUrl}}/v1/clients/{{clientId}}
+Authorization: Bearer {{accessToken}}
+
+### Actualizar cliente
+PATCH {{baseUrl}}/v1/clients/{{clientId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "phone": "+55 11 99999-0001",
+  "notes": "Llamar antes de la entrega"
+}
+
+### Crear orden con items; cantidades/precios se envían como strings
+POST {{baseUrl}}/v1/service-orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "clientId": "{{clientId}}",
+  "orderNumber": "OS-2026-001",
+  "orderDate": "2026-11-08T12:00:00.000Z",
+  "notes": "Entrega el viernes",
+  "items": [
+    { "model": "Vestido", "quantity": "2.500", "unitPrice": "10.20" },
+    { "model": "Ajuste de manga", "quantity": "1", "unitPrice": "3.15" }
+  ]
+}
+
+### Filtrar órdenes
+GET {{baseUrl}}/v1/service-orders?page=1&pageSize=20&paymentStatus=PENDING&q=OS-2026
+Authorization: Bearer {{accessToken}}
+
+### Consultar orden
+GET {{baseUrl}}/v1/service-orders/{{orderId}}
+Authorization: Bearer {{accessToken}}
+
+### Editar notas y reemplazar items
+PATCH {{baseUrl}}/v1/service-orders/{{orderId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "notes": "Lista para retiro",
+  "items": [
+    { "model": "Vestido", "quantity": "2", "unitPrice": "10.20" }
+  ]
+}
+
+### Marcar orden pagada
+PATCH {{baseUrl}}/v1/service-orders/{{orderId}}/payment
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "paymentStatus": "PAID"
+}
+
+### Eliminar cliente lógicamente
+DELETE {{baseUrl}}/v1/clients/{{clientId}}
+Authorization: Bearer {{accessToken}}
+
+### Subir una fotografía o PDF
+# En Postman: Body > form-data; key "file", tipo File.
+POST {{baseUrl}}/v1/service-orders/{{orderId}}/documents
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary=docs-boundary
+
+--docs-boundary
+Content-Disposition: form-data; name="file"; filename="prueba.jpg"
+Content-Type: image/jpeg
+
+< ./prueba.jpg
+--docs-boundary--
+
+### Listar metadatos de documentos de una orden
+GET {{baseUrl}}/v1/service-orders/{{orderId}}/documents
+Authorization: Bearer {{accessToken}}
+
+### Obtener URL firmada temporal
+GET {{baseUrl}}/v1/documents/{{documentId}}/download
+Authorization: Bearer {{accessToken}}
+
+### Eliminar documento
+DELETE {{baseUrl}}/v1/documents/{{documentId}}
+Authorization: Bearer {{accessToken}}
+
+### Eliminar orden lógicamente
+DELETE {{baseUrl}}/v1/service-orders/{{orderId}}
+Authorization: Bearer {{accessToken}}
